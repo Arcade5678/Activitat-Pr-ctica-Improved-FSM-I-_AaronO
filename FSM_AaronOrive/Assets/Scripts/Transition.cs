@@ -1,0 +1,15 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+[System.Serializable]
+public class Transition
+{
+    public Decision decision;
+    public State trueState;
+    public State falseState;
+    public State CheckTransition(Controller controller)
+    {
+        return decision.Decide(controller) ? trueState : falseState;
+    }
+}
